@@ -13,8 +13,10 @@ import AddBoxIcon from "@mui/icons-material/AddBox";
 import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
 import LogoutIcon from "@mui/icons-material/Logout";
 import TuneIcon from "@mui/icons-material/Tune";
+import { useNavigate } from "react-router-dom";
 
 export default function Drawerr({ drawerWidth }) {
+  let naviagte = useNavigate();
   return (
     <Drawer
       sx={{
@@ -40,7 +42,9 @@ export default function Drawerr({ drawerWidth }) {
           </ListItemButton>
         </ListItem>
         <ListItem disablePadding>
-          <ListItemButton>
+          <ListItemButton onClick={() => {
+            naviagte("/");
+          }}>
             <ListItemIcon>
               <MonetizationOnIcon />
             </ListItemIcon>
@@ -48,7 +52,9 @@ export default function Drawerr({ drawerWidth }) {
           </ListItemButton>
         </ListItem>
         <ListItem disablePadding>
-          <ListItemButton>
+          <ListItemButton onClick={() => {
+            naviagte("add");
+          }}>
             <ListItemIcon>
               <AddBoxIcon />
             </ListItemIcon>
