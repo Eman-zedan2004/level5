@@ -1,6 +1,20 @@
-import { Divider, Drawer, Toolbar } from "@mui/material";
+import {
+  Divider,
+  Drawer,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
+  Toolbar,
+} from "@mui/material";
+import AccountBoxIcon from "@mui/icons-material/AccountBox";
+import AddBoxIcon from "@mui/icons-material/AddBox";
+import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
+import LogoutIcon from "@mui/icons-material/Logout";
+import TuneIcon from "@mui/icons-material/Tune";
 
-export default function Drawerr({drawerWidth}) {
+export default function Drawerr({ drawerWidth }) {
   return (
     <Drawer
       sx={{
@@ -16,6 +30,48 @@ export default function Drawerr({drawerWidth}) {
     >
       <Toolbar />
       <Divider />
+      <List>
+        <ListItem disablePadding>
+          <ListItemButton>
+            <ListItemIcon>
+              <AccountBoxIcon />
+            </ListItemIcon>
+            <ListItemText primary="Profile" />
+          </ListItemButton>
+        </ListItem>
+        <ListItem disablePadding>
+          <ListItemButton>
+            <ListItemIcon>
+              <MonetizationOnIcon />
+            </ListItemIcon>
+            <ListItemText primary="Expenses" />
+          </ListItemButton>
+        </ListItem>
+        <ListItem disablePadding>
+          <ListItemButton>
+            <ListItemIcon>
+              <AddBoxIcon />
+            </ListItemIcon>
+            <ListItemText primary="Add" />
+          </ListItemButton>
+        </ListItem>
+        <ListItem disablePadding>
+          <ListItemButton>
+            <ListItemIcon>
+              <TuneIcon />
+            </ListItemIcon>
+            <ListItemText primary="Settings" />
+          </ListItemButton>
+        </ListItem>
+        <ListItem disablePadding>
+          <ListItemButton>
+            <ListItemIcon>
+              <LogoutIcon />
+            </ListItemIcon>
+            <ListItemText primary="Log out" />
+          </ListItemButton>
+        </ListItem>
+      </List>
     </Drawer>
   );
 }

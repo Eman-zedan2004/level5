@@ -10,7 +10,7 @@ export default function Appbar({drawerWidth}) {
           sx={{
             flexGrow: 1,
             color: "inherit",
-            "&:hover": { textDecoration: "underline", fontSize: "18px" },
+            // "&:hover": { textDecoration: "underline", fontSize: "18px" },
           }}
         >
           Expensses
