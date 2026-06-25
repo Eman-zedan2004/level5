@@ -12,11 +12,11 @@ export default function Root() {
       <Drawerr drawerWidth={drawerWidth} />
 
       <Box
-        className="border"
         sx={{
           ml: `${drawerWidth}px`,
           display: "flex",
           justifyContent: "center",
+          mt: "50px",
         }}
       >
         <Outlet />
