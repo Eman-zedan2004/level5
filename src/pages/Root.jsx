@@ -11,7 +11,7 @@ export default function Root() {
       <Appbar drawerWidth={drawerWidth} />
       <Drawerr drawerWidth={drawerWidth} />
 
-      <Box
+      <Box component="main"
         sx={{
           ml: `${drawerWidth}px`,
           display: "flex",
