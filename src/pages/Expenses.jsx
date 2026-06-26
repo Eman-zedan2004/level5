@@ -15,7 +15,6 @@ export default function Expenses() {
           pl: "15px",
           pr: "15px",
           position: "relative",
-          backgroundColor: "#eef2f7",
           boxShadow: "0 4px 6px rgba(0, 0, 0, 0.2)"
         }}
       >
@@ -38,7 +37,6 @@ export default function Expenses() {
           pl: "15px",
           pr: "15px",
           position: "relative",
-          backgroundColor: "#eef2f7",
           boxShadow: "0 4px 6px rgba(0, 0, 0, 0.2)"
         }}
       >
@@ -61,7 +59,6 @@ export default function Expenses() {
           pl: "15px",
           pr: "15px",
           position: "relative",
-          backgroundColor: "#eef2f7",
           boxShadow: "0 4px 6px rgba(0, 0, 0, 0.2)"
         }}
       >
@@ -84,7 +81,6 @@ export default function Expenses() {
           pl: "15px",
           pr: "15px",
           position: "relative",
-          backgroundColor: "#eef2f7",
           boxShadow: "0 4px 6px rgba(0, 0, 0, 0.2)"
         }}
       >
@@ -108,7 +104,7 @@ export default function Expenses() {
           pl: "15px",
           pr: "15px",
           position: "relative",
-          backgroundColor: "#eef2f7",
+          // backgroundColor: "#eef2f7",
           boxShadow: "0 4px 6px rgba(0, 0, 0, 0.2)"
         }}
       >
