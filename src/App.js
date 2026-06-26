@@ -13,6 +13,12 @@ import {
 const darkTheme = createTheme({
   palette: {
     mode: "dark",
+    // @ts-ignore
+    myColor: {
+      main: "#1976d2",
+      light: "#2196f3",
+      ContrastText: "#fff",
+    },
     primary: {main: deepPurple[400], light: deepPurple[300]},
   },
 });

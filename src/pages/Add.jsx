@@ -4,9 +4,12 @@ import ArrowIcon from '@mui/icons-material/ArrowCircleRightOutlined';
 
 const ColorButton = styled(Button)(({ theme }) => ({
   color: theme.palette.getContrastText(blue[700]),
-  backgroundColor: theme.palette.primary.main,
+  // @ts-ignore
+  backgroundColor: theme.palette.myColor.main,
   "&:hover": {
-    backgroundColor: theme.palette.primary.light,
+    // @ts-ignore
+    backgroundColor: theme.palette.myColor.light,
+    scale: "0.9"
   },
 }));
 
