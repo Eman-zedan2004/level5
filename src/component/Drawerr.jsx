@@ -2,6 +2,7 @@ import {
   Button,
   Divider,
   Drawer,
+  IconButton,
   List,
   ListItem,
   ListItemButton,
@@ -16,6 +17,7 @@ import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
 import LogoutIcon from "@mui/icons-material/Logout";
 import TuneIcon from "@mui/icons-material/Tune";
 import { useNavigate } from "react-router-dom";
+import { Brightness4, Brightness7 } from "@mui/icons-material";
 
 export default function Drawerr({ drawerWidth, setMode }) {
   let naviagte = useNavigate();
@@ -33,11 +35,28 @@ export default function Drawerr({ drawerWidth, setMode }) {
       variant="permanent"
       anchor="left"
     >
-      <Toolbar />
-      <Button variant="contained" color="primary" onClick={() => {
-        setMode(theme.palette.mode === "light" ? "dark" : "light");
-      }}>{theme.palette.mode === "light" ? "Light" : "Dark"}</Button>
+      {/* <Toolbar /> */}
+
+      <ListItem
+        disablePadding
+        sx={{ display: "flex", justifyContent: "center", mb: "15px" }}
+      >
+        <IconButton
+          onClick={() => {
+            setMode(theme.palette.mode === "light" ? "dark" : "light");
+          }}
+          color="inherit"
+        >
+          {theme.palette.mode === "dark" ? (
+            <Brightness7 sx={{ color: "yellow" }} />
+          ) : (
+            <Brightness4 />
+          )}
+        </IconButton>
+      </ListItem>
+
       <Divider />
+
       <List>
         <ListItem disablePadding>
           <ListItemButton>
@@ -48,9 +67,11 @@ export default function Drawerr({ drawerWidth, setMode }) {
           </ListItemButton>
         </ListItem>
         <ListItem disablePadding>
-          <ListItemButton onClick={() => {
-            naviagte("/");
-          }}>
+          <ListItemButton
+            onClick={() => {
+              naviagte("/");
+            }}
+          >
             <ListItemIcon>
               <MonetizationOnIcon />
             </ListItemIcon>
@@ -58,9 +79,11 @@ export default function Drawerr({ drawerWidth, setMode }) {
           </ListItemButton>
         </ListItem>
         <ListItem disablePadding>
-          <ListItemButton onClick={() => {
-            naviagte("add");
-          }}>
+          <ListItemButton
+            onClick={() => {
+              naviagte("add");
+            }}
+          >
             <ListItemIcon>
               <AddBoxIcon />
             </ListItemIcon>
