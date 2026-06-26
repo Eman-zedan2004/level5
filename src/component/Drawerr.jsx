@@ -1,5 +1,4 @@
 import {
-  Button,
   Divider,
   Drawer,
   IconButton,
@@ -8,7 +7,6 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Toolbar,
   useTheme,
 } from "@mui/material";
 import AccountBoxIcon from "@mui/icons-material/AccountBox";
@@ -35,14 +33,14 @@ export default function Drawerr({ drawerWidth, setMode }) {
       variant="permanent"
       anchor="left"
     >
-      {/* <Toolbar /> */}
-
+      
       <ListItem
         disablePadding
         sx={{ display: "flex", justifyContent: "center", mb: "15px" }}
       >
         <IconButton
           onClick={() => {
+            localStorage.setItem("currentMode", theme.palette.mode === "dark" ? "light" : "dark")
             setMode(theme.palette.mode === "light" ? "dark" : "light");
           }}
           color="inherit"

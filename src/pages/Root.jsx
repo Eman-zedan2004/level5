@@ -8,7 +8,10 @@ import { Outlet } from "react-router";
 const drawerWidth = 240;
 
 export default function Root() {
-  const [mode, setMode] = useState("dark");
+  const [mode, setMode] = useState(
+    localStorage.getItem("currentMode") === null ? "light" : 
+    localStorage.getItem("currentMode") === "dark" ? "dark" : "light" 
+  );
   const darkTheme = createTheme({
     palette: {
       // @ts-ignore
