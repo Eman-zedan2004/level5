@@ -14,11 +14,12 @@ import AddBoxIcon from "@mui/icons-material/AddBox";
 import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
 import LogoutIcon from "@mui/icons-material/Logout";
 import TuneIcon from "@mui/icons-material/Tune";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Brightness4, Brightness7 } from "@mui/icons-material";
 
 export default function Drawerr({ drawerWidth, setMode }) {
   let naviagte = useNavigate();
+  let location = useLocation();
   const theme = useTheme();
   return (
     <Drawer
@@ -33,14 +34,16 @@ export default function Drawerr({ drawerWidth, setMode }) {
       variant="permanent"
       anchor="left"
     >
-
       <ListItem
         disablePadding
         sx={{ display: "flex", justifyContent: "center", mb: "15px" }}
       >
         <IconButton
           onClick={() => {
-            localStorage.setItem("currentMode", theme.palette.mode === "dark" ? "light" : "dark")
+            localStorage.setItem(
+              "currentMode",
+              theme.palette.mode === "dark" ? "light" : "dark",
+            );
             setMode(theme.palette.mode === "light" ? "dark" : "light");
           }}
           color="inherit"
@@ -64,7 +67,14 @@ export default function Drawerr({ drawerWidth, setMode }) {
             <ListItemText primary="Profile" />
           </ListItemButton>
         </ListItem>
-        <ListItem disablePadding>
+
+        <ListItem disablePadding           sx={{
+            bgcolor:
+              location.pathname === "/"
+                ? // @ts-ignore
+                  theme.palette.color.main
+                : null,
+          }}>
           <ListItemButton
             onClick={() => {
               naviagte("/");
@@ -76,7 +86,14 @@ export default function Drawerr({ drawerWidth, setMode }) {
             <ListItemText primary="Expenses" />
           </ListItemButton>
         </ListItem>
-        <ListItem disablePadding>
+
+        <ListItem disablePadding sx={{
+            bgcolor:
+              location.pathname === "/add"
+                ? // @ts-ignore
+                  theme.palette.color.main
+                : null,
+          }}>
           <ListItemButton
             onClick={() => {
               naviagte("add");
