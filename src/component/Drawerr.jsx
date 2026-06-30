@@ -27,6 +27,13 @@ export default function Drawerr({
   let naviagte = useNavigate();
   let location = useLocation();
   const theme = useTheme();
+  const listItem = [
+    { text: "Expenses", icon: <MonetizationOnIcon />, path: "/" },
+    { text: "Add", icon: <AddBoxIcon />, path: "/add" },
+    { text: "Profile", icon: <AccountBoxIcon />, path: "/profile" },
+    { text: "Settings", icon: <TuneIcon />, path: "/settings" },
+  ];
+
   return (
     <Drawer
       sx={{
@@ -45,91 +52,55 @@ export default function Drawerr({
         hideDrawer();
       }}
     >
-      <ListItem
-        disablePadding
-        sx={{ display: "flex", justifyContent: "center", mb: "15px" }}
-      >
-        <IconButton
-          onClick={() => {
-            localStorage.setItem(
-              "currentMode",
-              theme.palette.mode === "dark" ? "light" : "dark",
-            );
-            setMode(theme.palette.mode === "light" ? "dark" : "light");
-          }}
-          color="inherit"
-        >
-          {theme.palette.mode === "dark" ? (
-            <Brightness7 sx={{ color: "yellow" }} />
-          ) : (
-            <Brightness4 />
-          )}
-        </IconButton>
-      </ListItem>
-
-      <Divider />
-
       <List>
-        <ListItem disablePadding>
-          <ListItemButton>
-            <ListItemIcon>
-              <AccountBoxIcon />
-            </ListItemIcon>
-            <ListItemText primary="Profile" />
-          </ListItemButton>
-        </ListItem>
-
         <ListItem
           disablePadding
-          sx={{
-            bgcolor:
-              location.pathname === "/"
-                ? // @ts-ignore
-                  theme.palette.color.main
-                : null,
-          }}
+          sx={{ display: "flex", justifyContent: "center", mb: "15px" }}
         >
-          <ListItemButton
+          <IconButton
             onClick={() => {
-              naviagte("/");
+              localStorage.setItem(
+                "currentMode",
+                theme.palette.mode === "dark" ? "light" : "dark",
+              );
+              setMode(theme.palette.mode === "light" ? "dark" : "light");
             }}
+            color="inherit"
           >
-            <ListItemIcon>
-              <MonetizationOnIcon />
-            </ListItemIcon>
-            <ListItemText primary="Expenses" />
-          </ListItemButton>
+            {theme.palette.mode === "dark" ? (
+              <Brightness7 sx={{ color: "yellow" }} />
+            ) : (
+              <Brightness4 />
+            )}
+          </IconButton>
         </ListItem>
 
-        <ListItem
-          disablePadding
-          sx={{
-            bgcolor:
-              location.pathname === "/add"
-                ? // @ts-ignore
-                  theme.palette.color.main
-                : null,
-          }}
-        >
-          <ListItemButton
-            onClick={() => {
-              naviagte("add");
-            }}
-          >
-            <ListItemIcon>
-              <AddBoxIcon />
-            </ListItemIcon>
-            <ListItemText primary="Add" />
-          </ListItemButton>
-        </ListItem>
-        <ListItem disablePadding>
-          <ListItemButton>
-            <ListItemIcon>
-              <TuneIcon />
-            </ListItemIcon>
-            <ListItemText primary="Settings" />
-          </ListItemButton>
-        </ListItem>
+        <Divider />
+        {listItem.map((item) => {
+          return (
+            <ListItem
+              key={item.text}
+              disablePadding
+              sx={{
+                bgcolor:
+                  location.pathname === item.path
+                    ? // @ts-ignore
+                      theme.palette.color.main
+                    : null,
+              }}
+            >
+              <ListItemButton
+                onClick={() => {
+                  naviagte(item.path);
+                }}
+              >
+                <ListItemIcon>{item.icon}</ListItemIcon>
+                <ListItemText primary={item.text} />
+              </ListItemButton>
+            </ListItem>
+          );
+        })}
+
         <ListItem disablePadding>
           <ListItemButton>
             <ListItemIcon>
