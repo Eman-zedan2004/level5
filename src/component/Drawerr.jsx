@@ -24,6 +24,7 @@ export default function Drawerr({ drawerWidth, setMode }) {
   return (
     <Drawer
       sx={{
+        display: { xs: "none", sm: "block", md: "none" },
         width: `${drawerWidth}px`,
         flexShrink: 0,
         "& .MuiDrawer-paper": {
@@ -58,7 +59,13 @@ export default function Drawerr({ drawerWidth, setMode }) {
 
       <Divider />
 
-      <List>
+      <List
+        sx={{
+          [theme.breakpoints.down("md")]: {
+            backgroundColor: theme.palette.secondary.main,
+          },
+        }}
+      >
         <ListItem disablePadding>
           <ListItemButton>
             <ListItemIcon>
@@ -68,13 +75,16 @@ export default function Drawerr({ drawerWidth, setMode }) {
           </ListItemButton>
         </ListItem>
 
-        <ListItem disablePadding           sx={{
+        <ListItem
+          disablePadding
+          sx={{
             bgcolor:
               location.pathname === "/"
                 ? // @ts-ignore
                   theme.palette.color.main
                 : null,
-          }}>
+          }}
+        >
           <ListItemButton
             onClick={() => {
               naviagte("/");
@@ -87,13 +97,16 @@ export default function Drawerr({ drawerWidth, setMode }) {
           </ListItemButton>
         </ListItem>
 
-        <ListItem disablePadding sx={{
+        <ListItem
+          disablePadding
+          sx={{
             bgcolor:
               location.pathname === "/add"
                 ? // @ts-ignore
                   theme.palette.color.main
                 : null,
-          }}>
+          }}
+        >
           <ListItemButton
             onClick={() => {
               naviagte("add");
