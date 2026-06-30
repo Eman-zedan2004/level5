@@ -17,14 +17,14 @@ import TuneIcon from "@mui/icons-material/Tune";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Brightness4, Brightness7 } from "@mui/icons-material";
 
-export default function Drawerr({ drawerWidth, setMode }) {
+export default function Drawerr({ drawerWidth, setMode, display }) {
   let naviagte = useNavigate();
   let location = useLocation();
   const theme = useTheme();
   return (
     <Drawer
       sx={{
-        display: { xs: "none", sm: "block", md: "none" },
+        display: { xs: display, sm: "block"},
         width: `${drawerWidth}px`,
         flexShrink: 0,
         "& .MuiDrawer-paper": {
@@ -59,13 +59,7 @@ export default function Drawerr({ drawerWidth, setMode }) {
 
       <Divider />
 
-      <List
-        sx={{
-          [theme.breakpoints.down("md")]: {
-            backgroundColor: theme.palette.secondary.main,
-          },
-        }}
-      >
+      <List>
         <ListItem disablePadding>
           <ListItemButton>
             <ListItemIcon>
