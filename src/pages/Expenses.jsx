@@ -37,7 +37,14 @@ export default function Expenses() {
             >
               {item.price}$
             </Typography>
-            <IconButton sx={{ position: "absolute", top: "0", right: "0" }}>
+            <IconButton
+              sx={{ position: "absolute", top: "0", right: "0" }}
+              onClick={() => {
+                fetch(`http://localhost:3000/myData/${item.id}`, {
+                  method: "DELETE",
+                });
+              }}
+            >
               <HighlightOffIcon />
             </IconButton>
           </Paper>
