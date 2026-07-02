@@ -1,6 +1,8 @@
 import Add from "pages/Add";
 import Expenses from "pages/Expenses";
+import NotFound from "pages/NotFound";
 import Root from "pages/Root";
+
 import {
   createBrowserRouter,
   createRoutesFromElements,
@@ -13,6 +15,7 @@ const router = createBrowserRouter(
     <Route path="/" element={<Root />}>
       <Route index element={<Expenses />} />
       <Route path="add" element={<Add />} />
+      <Route path="*" element={<NotFound />} />
     </Route>,
   ),
 );
