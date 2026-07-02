@@ -9,7 +9,7 @@ export default function Expenses() {
     fetch("http://localhost:3000/myData")
       .then((response) => response.json())
       .then((data) => console.log(setMyData(data)));
-  }, []);
+  }, [myData]);
   return (
     <Box>
       {myData.map((item) => {
