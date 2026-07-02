@@ -6,9 +6,9 @@
       "id": "DlIlmdhRBKA"
     },
     {
-      "title": "dessert",
-      "price": 50,
-      "id": "zK67gpuTxc8"
+      "title": "food",
+      "price": 150,
+      "id": "f08aQ6yZUno"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

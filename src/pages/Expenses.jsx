@@ -4,6 +4,7 @@ import HighlightOffIcon from "@mui/icons-material/HighlightOff";
 import { useEffect, useState } from "react";
 
 export default function Expenses() {
+  let amount = 0;
   const [myData, setMyData] = useState([]);
   useEffect(() => {
     fetch("http://localhost:3000/myData")
@@ -13,6 +14,7 @@ export default function Expenses() {
   return (
     <Box>
       {myData.map((item) => {
+        amount += item.price;
         return (
           <Paper
             sx={{
@@ -50,6 +52,12 @@ export default function Expenses() {
           </Paper>
         );
       })}
+      <Typography
+        variant="h6"
+        sx={{ mt: "50px", width: "100%", textAlign: "center" }}
+      >
+        You spend ${amount}
+      </Typography>
     </Box>
   );
 }
