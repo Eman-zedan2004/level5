@@ -9,7 +9,11 @@
       "title": "book",
       "price": 20,
       "id": "q0Hqzu7fd7U"
+    },
+    {
+      "title": "drink",
+      "price": 60,
+      "id": "uzzdYtYnbgU"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
