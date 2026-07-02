@@ -10,7 +10,16 @@ export default function Expenses() {
     fetch("http://localhost:3000/myData")
       .then((response) => response.json())
       .then((data) => console.log(setMyData(data)));
-  }, [myData]);
+  }, []);
+  const deleteFunction = (item) => {
+    fetch(`http://localhost:3000/myData/${item.id}`, {
+      method: "DELETE",
+    });
+    const newArray = myData.filter((myObject) => {
+      return myObject.id !== item.id;
+    });
+    setMyData(newArray);
+  };
   return (
     <Box>
       {myData.map((item) => {
@@ -41,11 +50,7 @@ export default function Expenses() {
             </Typography>
             <IconButton
               sx={{ position: "absolute", top: "0", right: "0" }}
-              onClick={() => {
-                fetch(`http://localhost:3000/myData/${item.id}`, {
-                  method: "DELETE",
-                });
-              }}
+              onClick={() => deleteFunction(item)}
             >
               <HighlightOffIcon />
             </IconButton>

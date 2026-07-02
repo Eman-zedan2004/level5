@@ -4,11 +4,6 @@
       "title": "drink",
       "price": 20,
       "id": "DlIlmdhRBKA"
-    },
-    {
-      "title": "food",
-      "price": 150,
-      "id": "f08aQ6yZUno"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
