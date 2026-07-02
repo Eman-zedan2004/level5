@@ -1,4 +1,5 @@
 import {
+  Box,
   Divider,
   Drawer,
   IconButton,
@@ -35,81 +36,83 @@ export default function Drawerr({
   ];
 
   return (
-    <Drawer
-      sx={{
-        display: { xs: display, sm: "block" },
-        width: `${drawerWidth}px`,
-        flexShrink: 0,
-        "& .MuiDrawer-paper": {
+    <Box component="nav">
+      <Drawer
+        sx={{
+          display: { xs: display, sm: "block" },
           width: `${drawerWidth}px`,
-          boxSizing: "border-box",
-        },
-      }}
-      variant={typeDrawer}
-      anchor="left"
-      open={true}
-      onClose={() => {
-        hideDrawer();
-      }}
-    >
-      <List>
-        <ListItem
-          disablePadding
-          sx={{ display: "flex", justifyContent: "center", mb: "15px" }}
-        >
-          <IconButton
-            onClick={() => {
-              localStorage.setItem(
-                "currentMode",
-                theme.palette.mode === "dark" ? "light" : "dark",
-              );
-              setMode(theme.palette.mode === "light" ? "dark" : "light");
-            }}
-            color="inherit"
+          flexShrink: 0,
+          "& .MuiDrawer-paper": {
+            width: `${drawerWidth}px`,
+            boxSizing: "border-box",
+          },
+        }}
+        variant={typeDrawer}
+        anchor="left"
+        open={true}
+        onClose={() => {
+          hideDrawer();
+        }}
+      >
+        <List>
+          <ListItem
+            disablePadding
+            sx={{ display: "flex", justifyContent: "center", mb: "15px" }}
           >
-            {theme.palette.mode === "dark" ? (
-              <Brightness7 sx={{ color: "yellow" }} />
-            ) : (
-              <Brightness4 />
-            )}
-          </IconButton>
-        </ListItem>
-
-        <Divider />
-        {listItem.map((item) => {
-          return (
-            <ListItem
-              key={item.text}
-              disablePadding
-              sx={{
-                bgcolor:
-                  location.pathname === item.path
-                    ? // @ts-ignore
-                      theme.palette.color.main
-                    : null,
+            <IconButton
+              onClick={() => {
+                localStorage.setItem(
+                  "currentMode",
+                  theme.palette.mode === "dark" ? "light" : "dark",
+                );
+                setMode(theme.palette.mode === "light" ? "dark" : "light");
               }}
+              color="inherit"
             >
-              <ListItemButton
-                onClick={() => {
-                  naviagte(item.path);
+              {theme.palette.mode === "dark" ? (
+                <Brightness7 sx={{ color: "yellow" }} />
+              ) : (
+                <Brightness4 />
+              )}
+            </IconButton>
+          </ListItem>
+
+          <Divider />
+          {listItem.map((item) => {
+            return (
+              <ListItem
+                key={item.text}
+                disablePadding
+                sx={{
+                  bgcolor:
+                    location.pathname === item.path
+                      ? // @ts-ignore
+                        theme.palette.color.main
+                      : null,
                 }}
               >
-                <ListItemIcon>{item.icon}</ListItemIcon>
-                <ListItemText primary={item.text} />
-              </ListItemButton>
-            </ListItem>
-          );
-        })}
+                <ListItemButton
+                  onClick={() => {
+                    naviagte(item.path);
+                  }}
+                >
+                  <ListItemIcon>{item.icon}</ListItemIcon>
+                  <ListItemText primary={item.text} />
+                </ListItemButton>
+              </ListItem>
+            );
+          })}
 
-        <ListItem disablePadding>
-          <ListItemButton>
-            <ListItemIcon>
-              <LogoutIcon />
-            </ListItemIcon>
-            <ListItemText primary="Log out" />
-          </ListItemButton>
-        </ListItem>
-      </List>
-    </Drawer>
+          <ListItem disablePadding>
+            <ListItemButton>
+              <ListItemIcon>
+                <LogoutIcon />
+              </ListItemIcon>
+              <ListItemText primary="Log out" />
+            </ListItemButton>
+          </ListItem>
+        </List>
+      </Drawer>
+    </Box>
   );
 }

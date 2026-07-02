@@ -34,14 +34,8 @@ export default function Root() {
     <ThemeProvider theme={Theme}>
       <CssBaseline />
       <div>
-        <Appbar drawerWidth={drawerWidth} showDrawer={showDrawer} />
-        <Drawerr
-          drawerWidth={drawerWidth}
-          setMode={setMode}
-          display={display}
-          typeDrawer={typeDrawer}
-          hideDrawer={hideDrawer}
-        />
+        <Appbar {...{drawerWidth, showDrawer}} />
+        <Drawerr {...{drawerWidth, setMode, display, typeDrawer, hideDrawer}} />
 
         <Box
           component="main"
