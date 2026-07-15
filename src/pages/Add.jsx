@@ -1,8 +1,9 @@
+// @ts-nocheck
 import { Box, Button, InputAdornment, styled, TextField } from "@mui/material";
 import { blue } from "@mui/material/colors";
 import ArrowIcon from "@mui/icons-material/ArrowCircleRightOutlined";
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useForm } from "react-hook-form";
 
 const ColorButton = styled(Button)(({ theme }) => ({
   color: theme.palette.getContrastText(blue[700]),
@@ -17,16 +18,31 @@ const ColorButton = styled(Button)(({ theme }) => ({
 
 export default function Add() {
   let navigate = useNavigate();
-  const [title, setTitle] = useState("");
-  const [price, setPrice] = useState(0);
-  const [titleError, setTitleError] = useState(false);
-  const [priceError, setPriceError] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
+  const onSubmit = ({ title, price }) => {
+    price = Number(price);
+    fetch("http://localhost:3000/myData", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ title, price }),
+    }).then(() => {
+      navigate("/");
+    });
+  };
   return (
-    <Box component="form" sx={{ width: "400px" }} autoComplete="off">
+    <Box
+      component="form"
+      sx={{ width: "400px" }}
+      autoComplete="off"
+      onSubmit={handleSubmit(onSubmit)}
+    >
       <TextField
-        onChange={(eo) => {
-          setTitle(eo.target.value);
-        }}
         label="Title"
         fullWidth={true}
         sx={{ m: 1 }}
@@ -38,13 +54,17 @@ export default function Add() {
           },
         }}
         variant="filled"
-        error={titleError}
+        {...register("title", {
+          required: { value: true, message: "Requires Field" },
+          minLength: { value: 3, message: "Minmum Length is 3" },
+        })}
+        error={Boolean(errors.title)}
+        helperText={
+          Boolean(errors.title) ? errors.title?.message.toString() : null
+        }
       />
       <br />
       <TextField
-        onChange={(eo) => {
-          setPrice(Number(eo.target.value));
-        }}
         label="Price"
         fullWidth={true}
         sx={{ m: 1 }}
@@ -54,33 +74,20 @@ export default function Add() {
           },
         }}
         variant="filled"
-        error={priceError}
+        {...register("price", {
+          required: { value: true, message: "Requires Field" },
+        })}
+        error={Boolean(errors.price)}
+        helperText={
+          Boolean(errors.title) ? errors.price?.message.toString() : null
+        }
         type="number"
       />
       <ColorButton
         variant="contained"
-        onClick={() => {
-          setTitleError(true);
-          setPriceError(true);
-          if (title) {
-            setTitleError(false);
-          }
-          if (price) {
-            setPriceError(false);
-          }
-          if (title.trim()) {
-            fetch("http://localhost:3000/myData", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({ title, price }),
-            }).then(() => {
-              navigate("/");
-            });
-          }
-        }}
+        onClick={() => {}}
         sx={{ ml: "300px", mt: "10px" }}
+        type="submit"
       >
         Submit <ArrowIcon />
       </ColorButton>
