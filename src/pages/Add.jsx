@@ -19,6 +19,8 @@ export default function Add() {
   let navigate = useNavigate();
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState(0);
+  const [titleError, setTitleError] = useState(false);
+  const [priceError, setPriceError] = useState(false);
   return (
     <Box component="form" sx={{ width: "400px" }} autoComplete="off">
       <TextField
@@ -36,6 +38,7 @@ export default function Add() {
           },
         }}
         variant="filled"
+        error={titleError}
       />
       <br />
       <TextField
@@ -47,25 +50,35 @@ export default function Add() {
         sx={{ m: 1 }}
         slotProps={{
           input: {
-            startAdornment: (
-              <InputAdornment position="start">$</InputAdornment>
-            ),
+            startAdornment: <InputAdornment position="start">$</InputAdornment>,
           },
         }}
         variant="filled"
+        error={priceError}
+        type="number"
       />
       <ColorButton
         variant="contained"
         onClick={() => {
-          fetch("http://localhost:3000/myData", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ title, price }),
-          }).then(() => {
-            navigate("/");
-          })
+          setTitleError(true);
+          setPriceError(true);
+          if (title) {
+            setTitleError(false);
+          }
+          if (price) {
+            setPriceError(false);
+          }
+          if (title.trim()) {
+            fetch("http://localhost:3000/myData", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ title, price }),
+            }).then(() => {
+              navigate("/");
+            });
+          }
         }}
         sx={{ ml: "300px", mt: "10px" }}
       >
